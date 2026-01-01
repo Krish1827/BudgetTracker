@@ -1,0 +1,92 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>VaultPulse | Smart Budget Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+</head>
+<body>
+    <div class="app-wrapper">
+        <aside class="sidebar">
+            <div class="logo">Vault<span>Pulse</span></div>
+            <nav id="main-nav">
+                <button class="nav-btn active" data-target="dashboard">Dashboard</button>
+                <button class="nav-btn" data-target="analytics">Analytics</button>
+                <button class="nav-btn" data-target="settings">Settings</button>
+            </nav>
+        </aside>
+
+        <main class="content-area">
+            <section id="view-dashboard" class="page-view active">
+                <div class="view-header">
+                    <h1>Financial Overview</h1>
+                    <p id="current-date"></p>
+                </div>
+
+                <div class="stats-container">
+                    <div class="stat-card">
+                        <span>Total Balance</span>
+                        <h2 id="balance-val">$0.00</h2>
+                    </div>
+                    <div class="stat-card income">
+                        <span>Monthly Income</span>
+                        <h2 id="income-val">$0.00</h2>
+                    </div>
+                    <div class="stat-card expense">
+                        <span>Monthly Expenses</span>
+                        <h2 id="expense-val">$0.00</h2>
+                    </div>
+                </div>
+
+                <div class="main-grid">
+                    <div class="card chart-box">
+                        <h3>Spending Breakdown</h3>
+                        <canvas id="expenseChart"></canvas>
+                    </div>
+                    <div class="card form-box">
+                        <h3>Add Transaction</h3>
+                        <form id="tx-form">
+                            <input type="text" id="tx-desc" placeholder="Description" required>
+                            <input type="number" id="tx-amount" placeholder="Amount" required>
+                            <select id="tx-category">
+                                <option value="Income">Income</option>
+                                <option value="Food">Food</option>
+                                <option value="Rent">Rent</option>
+                                <option value="Entertainment">Entertainment</option>
+                                <option value="Shopping">Shopping</option>
+                            </select>
+                            <button type="submit">Add to Ledger</button>
+                        </form>
+                    </div>
+                </div>
+
+                <div class="card history-box">
+                    <h3>Recent Transactions</h3>
+                    <ul id="tx-list"></ul>
+                </div>
+            </section>
+
+            <section id="view-analytics" class="page-view">
+                <h1>Data Analytics</h1>
+                <div class="card">
+                    <p>Advanced metrics such as Savings Rate and Year-over-Year growth would appear here.</p>
+                </div>
+            </section>
+
+            <section id="view-settings" class="page-view">
+                <h1>Settings</h1>
+                <div class="card">
+                    <label>Currency Preference</label>
+                    <select id="pref-currency">
+                        <option value="USD">USD ($)</option>
+                        <option value="EUR">EUR (€)</option>
+                    </select>
+                </div>
+            </section>
+        </main>
+    </div>
+    <script src="script.js"></script>
+</body>
+</html>
